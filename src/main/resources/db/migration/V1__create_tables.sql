@@ -1,0 +1,24 @@
+CREATE TABLE PRODUCTOS (
+id BIGINT AUTO_INCREMENT PRIMARY KEY,
+nombre VARCHAR(255) NOT NULL,
+precio DECIMAL(12,2) NOT NULL CHECK (precio > 0),
+stock INT NOT NULL CHECK (stock >= 0),
+activo BOOLEAN NOT NULL DEFAULT TRUE
+);
+
+CREATE TABLE VENTAS (
+id BIGINT AUTO_INCREMENT PRIMARY KEY,
+fecha TIMESTAMP(6) NOT NULL,
+total DECIMAL(12,2) NOT NULL CHECK (total > 0)
+);
+
+CREATE TABLE DETALLE_VENTA (
+id BIGINT AUTO_INCREMENT PRIMARY KEY,
+venta_id BIGINT NOT NULL,
+producto_id BIGINT NOT NULL,
+cantidad INT NOT NULL CHECK (cantidad >= 1),
+precio_unitario DECIMAL(12,2) NOT NULL CHECK (precio_unitario > 0),
+CONSTRAINT fk_detalle_venta FOREIGN KEY (venta_id) REFERENCES VENTAS(id),
+CONSTRAINT fk_detalle_producto FOREIGN KEY (producto_id) REFERENCES PRODUCTOS(id),
+CONSTRAINT uq_venta_producto UNIQUE (venta_id, producto_id)
+);
